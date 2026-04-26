@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>B Roll Brain — Your Access Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --black: #0a0a0a;
+    --cream: #f5f0e8;
+    --gold: #c9a84c;
+    --gold-light: #e8d08a;
+    --charcoal: #1c1c1c;
+    --muted: #6b6b6b;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px;
+    position: relative;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, #1a1208 0%, var(--black) 70%);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 1;
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    border-radius: 100px;
+    margin-bottom: 32px;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 10vw, 110px);
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    color: var(--cream);
+    margin-bottom: 12px;
+    animation: fadeDown 0.9s ease 0.1s both;
+  }
+
+  .hero h1 span {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .hero-sub {
+    font-size: clamp(15px, 2vw, 19px);
+    color: rgba(245,240,232,0.55);
+    max-width: 520px;
+    line-height: 1.7;
+    margin: 24px auto 48px;
+    animation: fadeDown 1s ease 0.2s both;
+  }
+
+  .cta-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: 0.02em;
+    padding: 18px 40px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    animation: fadeDown 1.1s ease 0.3s both;
+    box-shadow: 0 0 40px rgba(201,168,76,0.25);
+  }
+
+  .cta-main:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 50px rgba(201,168,76,0.4);
+  }
+
+  .cta-main .arrow { font-size: 20px; }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(245,240,232,0.3);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: fadeDown 1.2s ease 0.5s both;
+  }
+
+  .scroll-dot {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: bounce 2s ease infinite;
+  }
+
+  /* ── WHAT IS IT ── */
+  .section {
+    padding: 100px 24px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(201,168,76,0.25);
+    max-width: 60px;
+  }
+
+  .section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 5vw, 56px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+
+  .section p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.65);
+    max-width: 640px;
+  }
+
+  /* ── FEATURES GRID ── */
+  .features {
+    padding: 0 24px 100px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 48px;
+  }
+
+  .feature-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 20px;
+    padding: 36px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.35s ease;
+    cursor: default;
+  }
+
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  .feature-card:hover {
+    background: rgba(201,168,76,0.07);
+    border-color: rgba(201,168,76,0.3);
+    transform: translateY(-4px);
+  }
+
+  .feature-card:hover::before { opacity: 1; }
+
+  .feature-icon {
+    font-size: 32px;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .feature-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--cream);
+  }
+
+  .feature-card p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.55);
+  }
+
+  .feature-tag {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(201,168,76,0.1);
+    padding: 4px 12px;
+    border-radius: 100px;
+  }
+
+  /* ── HOW TO USE ── */
+  .how-to {
+    background: rgba(255,255,255,0.02);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    padding: 100px 24px;
+  }
+
+  .how-inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .steps {
+    margin-top: 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 28px;
+    padding: 40px 0;
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+    position: relative;
+  }
+
+  .step:last-child { border-bottom: none; }
+
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: rgba(201,168,76,0.2);
+    line-height: 1;
+    padding-top: 4px;
+  }
+
+  .step-content h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 10px;
+  }
+
+  .step-content p {
+    font-size: 16px;
+    line-height: 1.75;
+    color: rgba(245,240,232,0.58);
+  }
+
+  .step-content .tip {
+    margin-top: 16px;
+    background: rgba(201,168,76,0.08);
+    border-left: 3px solid var(--gold);
+    padding: 14px 18px;
+    border-radius: 0 10px 10px 0;
+    font-size: 14px;
+    color: rgba(245,240,232,0.7);
+    font-style: italic;
+  }
+
+  /* ── TOOLS SECTION ── */
+  .tools {
+    padding: 100px 24px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 48px;
+  }
+
+  .tool-card {
+    background: var(--charcoal);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 20px;
+    padding: 32px;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+
+  .tool-card:hover {
+    border-color: rgba(201,168,76,0.25);
+    transform: translateY(-3px);
+  }
+
+  .tool-logo {
+    font-size: 40px;
+    margin-bottom: 16px;
+  }
+
+  .tool-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--cream);
+  }
+
+  .tool-card p {
+    font-size: 14px;
+    color: rgba(245,240,232,0.5);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .tool-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 10px 22px;
+    border-radius: 100px;
+    transition: all 0.3s ease;
+  }
+
+  .tool-link:hover {
+    background: var(--gold);
+    color: var(--black);
+    border-color: var(--gold);
+  }
+
+  /* ── FAQ ── */
+  .faq {
+    background: rgba(255,255,255,0.02);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 100px 24px;
+  }
+
+  .faq-inner {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    padding: 28px 0;
+  }
+
+  .faq-q {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--cream);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    user-select: none;
+  }
+
+  .faq-q .icon {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold);
+    font-size: 18px;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+  }
+
+  .faq-item.open .faq-q .icon { transform: rotate(45deg); background: var(--gold); color: var(--black); }
+
+  .faq-a {
+    font-size: 15px;
+    line-height: 1.75;
+    color: rgba(245,240,232,0.58);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+  }
+
+  .faq-item.open .faq-a {
+    max-height: 300px;
+    padding-top: 16px;
+  }
+
+  /* ── AFFILIATE ── */
+  .affiliate {
+    padding: 100px 24px;
+    max-width: 960px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .affiliate-box {
+    background: linear-gradient(135deg, rgba(201,168,76,0.08) 0%, rgba(201,168,76,0.03) 100%);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 28px;
+    padding: 60px 48px;
+  }
+
+  .affiliate-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .affiliate-box p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.6);
+    max-width: 520px;
+    margin: 0 auto 36px;
+  }
+
+  .aff-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--gold);
+    color: var(--black);
+    font-weight: 700;
+    font-size: 15px;
+    padding: 16px 36px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 30px rgba(201,168,76,0.3);
+  }
+
+  .aff-btn:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+  }
+
+  /* ── FINAL CTA ── */
+  .final-cta {
+    padding: 120px 24px;
+    text-align: center;
+    background: radial-gradient(ellipse 70% 50% at 50% 100%, #1a1208 0%, var(--black) 70%);
+  }
+
+  .final-cta h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 6vw, 72px);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 24px;
+  }
+
+  .final-cta h2 em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .final-cta p {
+    font-size: 17px;
+    color: rgba(245,240,232,0.5);
+    margin-bottom: 48px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 32px 24px;
+    text-align: center;
+    font-size: 13px;
+    color: rgba(245,240,232,0.25);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── ANIMS ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(6px); }
+  }
+
+  /* Reveal on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media(max-width:600px) {
+    .affiliate-box { padding: 40px 24px; }
+    .step { grid-template-columns: 44px 1fr; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="badge">✦ Welcome to Your Purchase</span>
+  <h1>B Roll<br/><span>Brain</span></h1>
+  <p class="hero-sub">Your cinematic AI co-director — built for creators, UGC pros, and anyone ready to turn one image into a whole production.</p>
+  <a href="https://chatgpt.com/g/g-69e50c9240a48191bd8a53a983276072-b-roll-brain" target="_blank" class="cta-main">
+    Open B Roll Brain <span class="arrow">→</span>
+  </a>
+  <div class="scroll-hint">
+    <div class="scroll-dot"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- WHAT IS IT -->
+<section class="section reveal">
+  <div class="section-label">What You've Got</div>
+  <h2>Meet your AI creative director.</h2>
+  <p>B Roll Brain is a custom GPT built specifically for content creators who want cinematic, scroll-stopping visuals without a full production team. It thinks in shots, scenes, and stories — so you don't have to.</p>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="section-label reveal">Core Features</div>
+  <div class="features-grid">
+
+    <div class="feature-card reveal">
+      <span class="feature-icon">🎬</span>
+      <h3>Cinematic Prompt Generator</h3>
+      <p>Generate professional-grade multi-shot video prompts for tools like Kling AI, Hagen AI, and Higgsfield — with lighting, angles, mood, and pacing baked in.</p>
+      <span class="feature-tag">For AI Video Tools</span>
+    </div>
+
+    <div class="feature-card reveal">
+      <span class="feature-icon">🖼️</span>
+      <h3>Image → Full Vlog</h3>
+      <p>Upload one photo and watch B Roll Brain transform it into a full vlog script and visual treatment — ready for Kling 3.0 or Sora to bring to life.</p>
+      <span class="feature-tag">1 Image → Full Story</span>
+    </div>
+
+    <div class="feature-card reveal">
+      <span class="feature-icon">📦</span>
+      <h3>UGC Content Creator</h3>
+      <p>Upload your base creator photo + a product photo, and get UGC video prompts AND image creation prompts — perfect for brand deals and client work.</p>
+      <span class="feature-tag">UGC & Brand Deals</span>
+    </div>
+
+    <div class="feature-card reveal">
+      <span class="feature-icon">🎙️</span>
+      <h3>Voiceover & Scripts</h3>
+      <p>Get polished voiceover scripts and level-up content scripts to pair with your visuals — hand off to ElevenLabs or record yourself.</p>
+      <span class="feature-tag">Script Generation</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW TO USE -->
+<section class="how-to">
+  <div class="how-inner">
+    <div class="section-label reveal">Step by Step</div>
+    <h2 class="reveal" style="font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,54px);font-weight:700;line-height:1.1;margin-bottom:0;">How to use<br/>B Roll Brain.</h2>
+
+    <div class="steps">
+
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <h4>Make sure you have ChatGPT Plus</h4>
+          <p>B Roll Brain is a custom GPT and requires a paid ChatGPT account to access. If you don't have one yet, grab it using the link below — it's the most affordable way to access GPT-4.</p>
+          <div class="tip">💡 Already have ChatGPT Plus? Skip ahead to step 2.</div>
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <h4>Open B Roll Brain</h4>
+          <p>Click the button at the top of this page (or the one at the bottom) to go directly to the B Roll Brain GPT. Hit <strong style="color:var(--cream)">"Start Chat"</strong> to begin your session.</p>
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <h4>Tell it what you want to create</h4>
+          <p>Type in your content idea or select what you need — cinematic video prompt, UGC content, vlog from image, or a script. B Roll Brain will guide you through exactly what to upload or describe.</p>
+          <div class="tip">💡 For UGC content: upload your creator photo first, then the product photo. The bot handles the rest.</div>
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <h4>Copy your prompts & go create</h4>
+          <p>Take your generated prompts into Kling AI, Higgsfield, Hagen AI, or OpenArt — and for voice, use ElevenLabs to bring your scripts to life. Your content is ready to produce.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="tools">
+  <div class="section-label reveal">Recommended Tools</div>
+  <h2 class="reveal" style="font-family:'Playfair Display',serif;font-size:clamp(30px,4vw,48px);font-weight:700;line-height:1.1;margin-bottom:0;">Pair B Roll Brain with<br/>these tools.</h2>
+
+  <div class="tools-grid">
+
+    <div class="tool-card reveal">
+      <div class="tool-logo">🤖</div>
+      <h4>ChatGPT Plus</h4>
+      <p>Required to access B Roll Brain. The GPT-4 powered account that makes all of this possible.</p>
+      <a href="https://openai.com" target="_blank" class="tool-link">Get ChatGPT Plus →</a>
+    </div>
+
+    <div class="tool-card reveal">
+      <div class="tool-logo">🎨</div>
+      <h4>OpenArt AI</h4>
+      <p>Turn your image prompts into stunning visuals. Perfect for UGC image creation and concept art.</p>
+      <a href="https://openart.ai/home/?via=oliviax9" target="_blank" class="tool-link">Try OpenArt AI →</a>
+    </div>
+
+    <div class="tool-card reveal">
+      <div class="tool-logo">🎙️</div>
+      <h4>ElevenLabs</h4>
+      <p>Give your scripts a voice. Generate professional AI voiceovers for your content in seconds.</p>
+      <a href="https://try.elevenlabs.io/orzc7rk9hsw3" target="_blank" class="tool-link">Try ElevenLabs →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="faq-inner">
+    <div class="section-label reveal">FAQ</div>
+    <h2 class="reveal" style="font-family:'Playfair Display',serif;font-size:clamp(30px,4vw,48px);font-weight:700;line-height:1.1;margin-bottom:48px;">Quick answers.</h2>
+
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Do I need a paid ChatGPT account?
+        <span class="icon">+</span>
+      </div>
+      <div class="faq-a">Yes — B Roll Brain is a custom GPT and requires ChatGPT Plus (or a higher plan). The free version of ChatGPT does not support custom GPTs. You can sign up using our recommended link above.</div>
+    </div>
+
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Can I use B Roll Brain for client work or brand deals?
+        <span class="icon">+</span>
+      </div>
+      <div class="faq-a">Absolutely, yes! B Roll Brain is perfect for client UGC projects, brand deal content, and paid creator partnerships. Generate UGC prompts for any product your client wants to promote — just upload their product photo and your creator photo.</div>
+    </div>
+
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        What AI video tools work best with B Roll Brain?
+        <span class="icon">+</span>
+      </div>
+      <div class="faq-a">B Roll Brain's prompts are optimised for Kling AI, Kling 3.0, Higgsfield, Hagen AI, and Sora. For image generation, OpenArt AI works beautifully. For voiceovers, pair your scripts with ElevenLabs.</div>
+    </div>
+
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        How do I turn one image into a vlog?
+        <span class="icon">+</span>
+      </div>
+      <div class="faq-a">Simply open B Roll Brain, tell it you want to create a vlog from a single image, and upload your photo. It will generate a full multi-scene vlog treatment with shot descriptions, transitions, and a script — ready for Kling 3.0 or Sora.</div>
+    </div>
+
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Can I resell or share B Roll Brain?
+        <span class="icon">+</span>
+      </div>
+      <div class="faq-a">You can earn as an affiliate! Use your personal affiliate link below to share B Roll Brain with others and earn commission on every sale. You cannot share your direct access link or redistribute the GPT itself.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- AFFILIATE -->
+<section class="affiliate">
+  <div class="affiliate-box reveal">
+    <h2>Turn this into income. 💰</h2>
+    <p>Love B Roll Brain? Share it with your audience using your affiliate link and earn commission on every sale — completely passive.</p>
+    <a href="https://sideicomwealth.com/shop/667a21ae-a13c-4e50-8f35-638005d23b57?affiliateLinkId=d3317489-cd5d-42d9-a95f-6a6b0cb78ab1" target="_blank" class="aff-btn">
+      Get Your Affiliate Link ✦
+    </a>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <h2 class="reveal">Ready to create<br/><em>cinematic content?</em></h2>
+  <p class="reveal">Your AI creative director is waiting. Let's make something scroll-stopping.</p>
+  <a href="https://chatgpt.com/g/g-69e50c9240a48191bd8a53a983276072-b-roll-brain" target="_blank" class="cta-main reveal">
+    Open B Roll Brain Now <span class="arrow">→</span>
+  </a>
+</section>
+
+<footer>
+  © B Roll Brain · A product by Side Income Wealth · All rights reserved
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => io.observe(r));
+
+  // FAQ toggle
+  function toggleFaq(el) {
+    const item = el.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+</body>
+</html>
